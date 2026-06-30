@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskBridge</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main class="shell">
+      <section class="hero card">
+        <div>
+          <p class="eyebrow">TaskBridge demo</p>
+          <h1>MCP + Ollama routing in a minimal local stack.</h1>
+          <p class="subtitle">
+            Type any request. The router decides whether to use an MCP tool, answer directly with the model, or refuse unsupported actions.
+          </p>
+        </div>
+        <div class="status-pill" id="status-pill">Checking environment...</div>
+      </section>
+
+      <section class="workspace">
+        <section class="chat card">
+          <div class="card-header">
+            <h2>Conversation</h2>
+            <p>One query at a time, with the routing trace shown in the side panel.</p>
+          </div>
+
+          <div class="quick-actions" id="quick-actions">
+            <button data-query="Search the web for the latest MCP news and summarize the result.">Search the web</button>
+            <button data-query="Calculate (148.5 * 7.2) / 3.6.">Calculate</button>
+            <button data-query="What time is it in Asia/Kolkata?">Time lookup</button>
+            <button data-query="Convert 72 fahrenheit to celsius.">Unit conversion</button>
+            <button data-query="Write a short haiku about local AI tooling.">Reasoning only</button>
+          </div>
+
+          <div class="messages" id="messages"></div>
+
+          <form class="composer" id="composer">
+            <textarea id="query-input" rows="3" placeholder="Ask anything. For example: search the web for MCP examples, calculate 19 * 23, or explain the architecture."></textarea>
+            <div class="composer-row">
+              <p class="helper">Press Enter to send, Shift+Enter for a new line.</p>
+              <button type="submit" id="send-button">Send</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="debug card">
+          <div class="card-header">
+            <h2>Router trace</h2>
+            <p>Candidate tools, selected route, arguments, and timing.</p>
+          </div>
+          <pre id="debug-output">No request yet.</pre>
+        </aside>
+      </section>
+    </main>
+
+    <template id="message-template">
+      <article class="message">
+        <div class="bubble">
+          <div class="message-meta"></div>
+          <div class="message-text"></div>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
