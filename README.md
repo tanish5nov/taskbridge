@@ -35,3 +35,11 @@ Docker:
 ```bash
 docker compose up --build
 ```
+
+Setup guide:
+
+1. Install `Node.js 18+` and `Docker`.
+2. Install and start `Ollama`.
+3. Pull the model with `ollama pull qwen2.5:1.5b`.
+4. From this folder, run `npm start` for local execution or `docker compose up --build` for containerized execution.
+5. Open `http://127.0.0.1:8787` in your browser.
